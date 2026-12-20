@@ -48,7 +48,8 @@ def validate_is_node(node: Any) -> None:
 
 
 def validate_is_bin_node(node: bytes) -> None:
-    if node == BLANK_HASH or node[0] in BINARY_TRIE_NODE_TYPES:
+    validate_is_bytes(node)
+    if node == BLANK_HASH or (len(node) > 0 and node[0] in BINARY_TRIE_NODE_TYPES):
         return
     else:
         raise ValidationError(f"Invalid Node: {node!r}")
